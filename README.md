@@ -6,15 +6,15 @@
 
 - **Live Looker Studio Dashboard:** [Open AgriSense Dashboard (Starts on Slide 1)](https://datastudio.google.com/embed/reporting/42e094a0-a789-4891-baaf-20744dffaaae/page/b7QDG)
 - **Underlying Dataset (Google Sheets):** [View AgriSense Data & Tables](https://docs.google.com/spreadsheets/d/1cC_HXJoGwaF7Y_7UucOXLc-N3RjaOit4suZqbfZQkxY/edit?usp=sharing)
-- **Geographic Scope:** Region III — Central Luzon (Nueva Ecija, Tarlac, Pampanga, Bulacan, Zambales, Bataan, Aurora)
+- **Geographic Scope:** Region III — Central Luzon (Aurora, Bataan, Bulacan, Nueva Ecija, Pampanga, Tarlac, Zambales)
 - **Time Coverage:** 2000–2025 (Quarterly)
 
 ## Data Sources & Schema Design
-- **Agricultural Data:** Philippine Statistics Authority (**PSA**) quarterly palay harvested area (in hectares, `ha`) across irrigated and rainfed ecosystems.
-- **Climate Data:** Philippine Atmospheric, Geophysical and Astronomical Services Administration (**PAGASA**) climate data covering quarterly rainfall (`mm`), mean temperature (`°C`), relative humidity (`%`), and drought/watch indicators.
+- **Harvested Area Data (`PALAY (1).xlsx` — PSA):** Sourced from the Philippine Statistics Authority (**PSA**) dataset (`Area harvested`, in hectares, `ha`, reference code `2E4EAHC0`) across **Irrigated Palay**, **Rainfed Palay**, and overall **Palay** by province and quarter (`Quarter 1`–`Quarter 4`).
+- **Climate Data (`POWER_Point_Monthly_20000101_20251231_015d32N_120d80E_UTC (2).csv` — NASA POWER):** Sourced from **NASA POWER** (`2000-01-01` to `2025-12-31`, coordinates `15.3162°N, 120.7976°E`, MERRA-2 elevation `107.63 m`, with `-999` for missing values) covering `IMERG_PRECTOT` (precipitation, `mm/day`), `RH2M` (relative humidity at 2m, `%`), `T2M` (temperature at 2m, `°C`), `T2M_MAX` (`°C`), and `T2M_MIN` (`°C`), aligned to quarterly periods alongside the harvest data.
 - **Two-Table Structure:**
   - **Quarterly Temporal (`Quarterly_Temporal_Summary`):** Tracks **Total Palay Area (ha)** and **Quarterly Rainfall (mm)** across time (`2000–2025`) for chronological and seasonal trend analysis.
-  - **Quarterly Table:** Tracks **Mean Temperature (°C)** and **Relative Humidity (%)** as prevailing quarterly atmospheric conditions.
+  - **Quarterly Table:** Tracks **Mean Temperature (`°C`)** and **Relative Humidity (`%`)** as prevailing quarterly atmospheric conditions.
   - Both align through shared page filters (**Province**, **Ecosystem**, **Quarter**, and **Year**) without mixing incompatible metric aggregations.
 
 ## Dashboard Walkthrough (Slides 1–5)
@@ -25,5 +25,5 @@
 5. **Slide 5 — Advisory & Decision Support (`AGRISENSE / 05`):** Actionable recommendations for **Local Farmers & DA**, including Q3 rainfed drainage/buffer stock actions in **Aurora & Zambales** (`39.6%` projected contraction), **NIA** rotational water coordination in **Nueva Ecija** (`89.38%` irrigated coverage), province-level logistics notes, and filtered summary export.
 
 ## Repository Contents
-- `README.md` — Project summary, live links, data architecture, and slide-by-slide overview.
+- `README.md` — Project summary, live links, source file details, data architecture, and slide-by-slide overview.
 - **Data Source Link:** [AgriSense Master Google Sheet](https://docs.google.com/spreadsheets/d/1cC_HXJoGwaF7Y_7UucOXLc-N3RjaOit4suZqbfZQkxY/edit?usp=sharing)
